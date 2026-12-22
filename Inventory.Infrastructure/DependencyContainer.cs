@@ -1,5 +1,7 @@
 ﻿using Inventory.Application.Abstractions.Persistence.Data;
+using Inventory.Application.Abstractions.Persistence.Respositories;
 using Inventory.Infrastructure.Data;
+using Inventory.Infrastructure.Persistence.SqlServer.Respositories;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -15,6 +17,8 @@ namespace Inventory.Infrastructure
         {
 
             services.AddSingleton<IDbConnectionFactory, SqlConnectionFactory>();
+
+            services.AddScoped<IMovementRepository, MovementRepository>();
 
             return services;
         }

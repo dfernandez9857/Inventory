@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 
 namespace Inventory.Infrastructure.Persistence.SqlServer.Respositories
 {
-    public class MovimientoRepository(IDbConnectionFactory connectionFactory) : IMovementRepository
+    public class MovementRepository(IDbConnectionFactory connectionFactory) : IMovementRepository
     {
         private readonly IDbConnectionFactory _connectionFactory = connectionFactory;
 

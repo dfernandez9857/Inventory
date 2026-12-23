@@ -11,7 +11,7 @@ import { HttpParamsHelper } from '../helpers/http-params.helper';
 })
 export class StockService {
 
-  private readonly apiURL: string = `${environment.apiURL}/api/stocks`;
+  private readonly apiURL: string = `${environment.apiURL}/stocks`;
 
   constructor(private http: HttpClient) { }
 

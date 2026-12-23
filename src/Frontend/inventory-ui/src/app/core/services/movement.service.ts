@@ -17,7 +17,7 @@ import { HttpParamsHelper } from '../helpers/http-params.helper';
 })
 export class MovementService {
 
-  private readonly apiURL: string = `${environment.apiURL}/api/movements`;
+  private readonly apiURL: string = `${environment.apiURL}/movements`;
   private readonly byKeyURL: string = `${this.apiURL}/by-key`;
 
   constructor(private http: HttpClient) { }

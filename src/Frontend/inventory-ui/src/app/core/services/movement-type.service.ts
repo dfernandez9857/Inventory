@@ -9,7 +9,7 @@ import { MovementType } from '../../models/movement-type.model';
 })
 export class MovementTypeService {
 
-  private readonly apiURL : string = `${environment.apiURL}/api/movement-types`
+  private readonly apiURL : string = `${environment.apiURL}/movement-types`
 
   constructor(private http:  HttpClient) { }
 

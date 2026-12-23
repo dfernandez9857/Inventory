@@ -36,5 +36,7 @@ app.MapMovementEndpoints();
 app.MapStockEndpoints();
 app.MapMovementTypeEndpoints();
 
+app.UseCors("AngularPolicy");
+
 app.UseHttpsRedirection();
 app.Run();

@@ -126,7 +126,7 @@ BEGIN
 
         IF @OldMovementType = 'EN'
             BEGIN
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @OldCompanyCode,
                     @OldSalesCompanyCode,
                     @OldSalesWarehouseCode,
@@ -135,7 +135,7 @@ BEGIN
             END
         ELSE IF @OldMovementType = 'SA'
             BEGIN
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @OldCompanyCode,
                     @OldSalesCompanyCode,
                     @OldSalesWarehouseCode,
@@ -147,14 +147,14 @@ BEGIN
                 IF @OldDestinationWarehouse IS NULL
                     THROW 50016, 'La transferencia original no tiene almacén destino.', 1;
 
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @OldCompanyCode,
                     @OldSalesCompanyCode,
                     @OldSalesWarehouseCode,
                     @OldItemCode,
                     @Delta;
 
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @OldCompanyCode,
                     @OldSalesCompanyCode,
                     @OldDestinationWarehouse,
@@ -172,7 +172,7 @@ BEGIN
 
         IF @NewMovementType = 'EN'
             BEGIN
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @NewCompanyCode,
                     @NewSalesCompanyCode,
                     @NewSalesWarehouseCode,
@@ -181,7 +181,7 @@ BEGIN
             END
         ELSE IF @NewMovementType = 'SA'
             BEGIN
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @NewCompanyCode,
                     @NewSalesCompanyCode,
                     @NewSalesWarehouseCode,
@@ -190,14 +190,14 @@ BEGIN
             END
         ELSE IF @NewMovementType = 'TR'
             BEGIN
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @NewCompanyCode,
                     @NewSalesCompanyCode,
                     @NewSalesWarehouseCode,
                     @NewItemCode,
                     @NegativeDelta;
 
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @NewCompanyCode,
                     @NewSalesCompanyCode,
                     @NewDestinationWarehouse,

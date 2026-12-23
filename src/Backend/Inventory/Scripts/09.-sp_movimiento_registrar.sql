@@ -49,7 +49,7 @@ BEGIN
         -- EN: incrementa el almacén origen.
         IF @MovementType = 'EN'
         BEGIN
-            EXEC dbo.usp_dnt_Stock_Ajustar
+            EXEC dbo.usp_Stock_Ajustar
                 @CompanyCode,
                 @SalesCompanyCode,
                 @SalesWarehouseCode,
@@ -60,7 +60,7 @@ BEGIN
         -- SA: disminuye el almacén origen.
         IF @MovementType = 'SA'
         BEGIN
-            EXEC dbo.usp_dnt_Stock_Ajustar
+            EXEC dbo.usp_Stock_Ajustar
                 @CompanyCode,
                 @SalesCompanyCode,
                 @SalesWarehouseCode,
@@ -71,14 +71,14 @@ BEGIN
         -- TR: disminuye origen e incrementa destino.
         IF @MovementType = 'TR'
         BEGIN
-            EXEC dbo.usp_dnt_Stock_Ajustar
+            EXEC dbo.usp_Stock_Ajustar
                 @CompanyCode,
                 @SalesCompanyCode,
                 @SalesWarehouseCode,
                 @ItemCode,
                 -@Delta;
 
-            EXEC dbo.usp_dnt_Stock_Ajustar
+            EXEC dbo.usp_Stock_Ajustar
                 @CompanyCode,
                 @SalesCompanyCode,
                 @DestinationWarehouse,

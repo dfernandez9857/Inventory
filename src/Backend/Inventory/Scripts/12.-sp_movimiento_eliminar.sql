@@ -78,7 +78,7 @@ BEGIN
         -- Revertir el impacto del movimiento.
         IF @OldMovementType = 'EN'
             BEGIN
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @CompanyCode,
                     @SalesCompanyCode,
                     @SalesWarehouseCode,
@@ -87,7 +87,7 @@ BEGIN
             END
         ELSE IF @OldMovementType = 'SA'
             BEGIN
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @CompanyCode,
                     @SalesCompanyCode,
                     @SalesWarehouseCode,
@@ -99,14 +99,14 @@ BEGIN
                 IF @OldDestinationWarehouse IS NULL
                     THROW 50020, 'La transferencia no tiene almacén destino.', 1;
 
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @CompanyCode,
                     @SalesCompanyCode,
                     @SalesWarehouseCode,
                     @ItemCode,
                     @Delta;
 
-                EXEC dbo.usp_dnt_Stock_Ajustar
+                EXEC dbo.usp_Stock_Ajustar
                     @CompanyCode,
                     @SalesCompanyCode,
                     @OldDestinationWarehouse,

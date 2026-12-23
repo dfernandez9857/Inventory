@@ -12,6 +12,17 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure();
 
+builder.Services.AddCors(option =>
+{
+    option.AddPolicy("AngularPolicy", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200/")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

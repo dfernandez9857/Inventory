@@ -1,0 +1,108 @@
+﻿# Inventory
+
+Aplicación full-stack para la gestión de movimientos de inventario y consulta de stock.
+
+## Estructura del repositorio
+
+- `src/Backend/Inventory/Inventory.slnx`: solución .NET 8.
+  - `Inventory.Domain`: entidades y value objects.
+  - `Inventory.Application`: DTOs, servicios, abstracciones y mapeos.
+  - `Inventory.Infrastructure`: persistencia con Dapper/SQL Server.
+  - `Inventory.Presentation.Api`: API mínima (endpoints).
+- `src/Backend/Inventory/Scripts`: scripts SQL (`01` a `13`) para tablas, datos iniciales y stored procedures.
+- `src/Frontend/inventory-ui`: aplicación Angular 17.
+
+## Requisitos
+
+- .NET 8 SDK
+- Node.js + npm
+- SQL Server
+
+## Base de datos
+
+1. Crear una base de datos en SQL Server.
+2. Ejecutar los scripts en orden numérico desde `src/Backend/Inventory/Scripts` (`01` a `13`).
+
+## Configuración del backend
+
+La API requiere la cadena de conexión `ConnectionStrings:DefaultConnection`.
+
+Ejemplo usando user-secrets (desde `src/Backend/Inventory`):
+
+```powershell
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost;Database=InventoryDb;Trusted_Connection=True;TrustServerCertificate=True;" --project Inventory.Presentation.Api/Inventory.Presentation.Api.csproj
+```
+
+> Ajusta el valor según tu entorno.
+
+## Ejecutar backend
+
+Desde la raíz del repositorio:
+
+```powershell
+dotnet run --project src/Backend/Inventory/Inventory.Presentation.Api/Inventory.Presentation.Api.csproj
+```
+
+URLs de desarrollo (launchSettings):
+
+- `https://localhost:7264`
+- `http://localhost:5147`
+- Swagger (Development): `https://localhost:7264/swagger`
+
+## Ejecutar frontend
+
+Desde `src/Frontend/inventory-ui`:
+
+```powershell
+npm install
+npm start
+```
+
+Aplicación: `http://localhost:4200`
+
+La URL base de la API se configura en `src/Frontend/inventory-ui/src/environments/environment.ts` (`apiURL`).
+
+## Funcionalidades implementadas (Frontend)
+
+- **Movimientos** (`/movements`)
+  - Listado paginado.
+  - Filtros por fecha, tipo de movimiento y número de documento.
+  - Creación de movimientos.
+  - Edición de movimientos (la clave del movimiento se mantiene fija en edición).
+  - Eliminación con confirmación.
+- **Stock** (`/stock`)
+  - Listado paginado.
+  - Filtros por compañía, compañía de venta, almacén e ítem.
+- **Componentes compartidos** (`src/app/shared/components`)
+  - `loading`: indicador de carga.
+  - `pagination`: paginación reutilizable.
+  - `messages`: mensajes de éxito/error/alerta.
+
+## Endpoints principales (API)
+
+- `GET /api/movements` — listar movimientos (paginado/filtros)
+- `GET /api/movements/by-key` — obtener movimiento por clave compuesta
+- `POST /api/movements` — crear movimiento
+- `PUT /api/movements/by-key` — actualizar movimiento
+- `DELETE /api/movements/by-key` — eliminar movimiento
+- `GET /api/stocks` — listar stock (paginado/filtros)
+- `GET /api/movement-types` — listar tipos de movimiento activos
+
+## Comandos útiles
+
+### Backend
+```powershell
+dotnet build src/Backend/Inventory/Inventory.slnx
+```
+
+### Frontend
+```powershell
+npm run build
+npm test
+```
+
+## Notas
+
+- La API usa stored procedures definidos en `src/Backend/Inventory/Scripts`.
+- CORS está configurado para `http://localhost:4200`.
+- No hay proyectos de pruebas en el backend actualmente.

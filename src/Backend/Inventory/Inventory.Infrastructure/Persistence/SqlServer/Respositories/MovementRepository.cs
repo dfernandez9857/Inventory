@@ -23,7 +23,7 @@ namespace Inventory.Infrastructure.Persistence.SqlServer.Respositories
             using var connection = _connectionFactory.CreateConnection();
 
             using var result = await connection.QueryMultipleAsync(
-                "usp_dnt_MovInventario_ObtenerTodos",
+                "usp_MovInventario_ObtenerTodos",
                 new
                 {
                     filter.StartDate,
@@ -55,7 +55,7 @@ namespace Inventory.Infrastructure.Persistence.SqlServer.Respositories
             using var connection = _connectionFactory.CreateConnection();
 
             return await connection.QuerySingleOrDefaultAsync<Movement>(
-                "usp_dnt_MovInventario_ObtenerPorId",
+                "usp_MovInventario_ObtenerPorId",
                 new
                 {
                     key.CompanyCode,
@@ -96,7 +96,7 @@ namespace Inventory.Infrastructure.Persistence.SqlServer.Respositories
             };
 
             return await connection.QuerySingleAsync<Movement>(
-                "usp_dnt_MovInventario_Registrar",
+                "usp_MovInventario_Registrar",
                 parameters,
                 commandType: CommandType.StoredProcedure
             );
@@ -134,7 +134,7 @@ namespace Inventory.Infrastructure.Persistence.SqlServer.Respositories
             };
 
             await connection.ExecuteAsync(
-                "usp_dnt_MovInventario_Actualizar",
+                "usp_MovInventario_Actualizar",
                 parameters,
                 commandType: CommandType.StoredProcedure
             );
@@ -145,7 +145,7 @@ namespace Inventory.Infrastructure.Persistence.SqlServer.Respositories
             using var connection = _connectionFactory.CreateConnection();
 
             await connection.ExecuteAsync(
-                "usp_dnt_MovInventario_Eliminar",
+                "usp_MovInventario_Eliminar",
                 new
                 {
                     key.CompanyCode,

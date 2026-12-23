@@ -24,7 +24,7 @@ namespace Inventory.Infrastructure.Persistence.SqlServer.Respositories
             using var connection = _connectionFactory.CreateConnection();
 
             using var result = await connection.QueryMultipleAsync(
-                "usp_dnt_Stock_ObtenerTodos",
+                "usp_Stock_ObtenerTodos",
                 new
                 {
                     filter.CompanyCode,

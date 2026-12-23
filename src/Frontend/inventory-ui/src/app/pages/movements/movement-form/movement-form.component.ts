@@ -92,14 +92,7 @@ export class MovementFormComponent implements OnInit {
     }
 
     const value = this.form.getRawValue();
-    const payload: CreateMovement | UpdateMovement = {
-      companyCode: value.companyCode,
-      salesCompanyCode: value.salesCompanyCode,
-      salesWarehouseCode: value.salesWarehouseCode,
-      movementType: value.movementType,
-      documentType: value.documentType,
-      documentNumber: value.documentNumber,
-      itemCode: value.itemCode,
+    const details = {
       supplier: this.emptyToNull(value.supplier),
       destinationWarehouse: this.emptyToNull(value.destinationWarehouse),
       quantity: value.quantity !== null && value.quantity !== '' ? Number(value.quantity) : null,
@@ -121,16 +114,27 @@ export class MovementFormComponent implements OnInit {
       this.router.navigate(['/movements'], { queryParams: { success } });
     };
 
-    const onError = (err : any): void => {
+    const onError = (err: any): void => {
       const error = `${err?.error?.detail ?? err?.message ?? 'Error desconocido.'}`;
       this.showMessage(`No se pudo guardar el movimiento. ${error}`, 'danger');
     };
 
     if (this.isEditMode && this.movementKey) {
+      const payload: UpdateMovement = details;
       this.movementService.updateAsync(this.movementKey, payload)
         .pipe(finalize(() => (this.saving = false)))
         .subscribe({ next: () => onSuccess(), error: onError });
     } else {
+      const payload: CreateMovement = {
+        companyCode: value.companyCode,
+        salesCompanyCode: value.salesCompanyCode,
+        salesWarehouseCode: value.salesWarehouseCode,
+        movementType: value.movementType,
+        documentType: value.documentType,
+        documentNumber: value.documentNumber,
+        itemCode: value.itemCode,
+        ...details
+      };
       this.movementService.createAsync(payload)
         .pipe(finalize(() => (this.saving = false)))
         .subscribe({ next: () => onSuccess(), error: onError });

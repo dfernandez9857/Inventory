@@ -27,13 +27,6 @@ namespace Inventory.Application.Mappings
 
         public static Movement ToDomain(this UpdateMovementDTO dto) => new()
         {
-            CompanyCode = dto.CompanyCode,
-            SalesCompanyCode = dto.SalesCompanyCode,
-            SalesWarehouseCode = dto.SalesWarehouseCode,
-            MovementType = dto.MovementType,
-            DocumentType = dto.DocumentType,
-            DocumentNumber = dto.DocumentNumber,
-            ItemCode = dto.ItemCode,
             Supplier = dto.Supplier,
             DestinationWarehouse = dto.DestinationWarehouse,
             Quantity = dto.Quantity,

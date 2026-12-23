@@ -7,13 +7,6 @@ CREATE OR ALTER PROCEDURE dbo.usp_MovInventario_Actualizar
     @DocumentNumber VARCHAR(50),
     @ItemCode VARCHAR(50),
 
-    @NewCompanyCode VARCHAR(5),
-    @NewSalesCompanyCode VARCHAR(5),
-    @NewSalesWarehouseCode VARCHAR(10),
-    @NewMovementType VARCHAR(2),
-    @NewDocumentType VARCHAR(2),
-    @NewDocumentNumber VARCHAR(50),
-    @NewItemCode VARCHAR(50),
     @NewSupplier VARCHAR(100) = NULL,
     @NewDestinationWarehouse VARCHAR(50) = NULL,
     @NewQuantity INT,
@@ -99,12 +92,12 @@ BEGIN
             FOR JSON PATH, WITHOUT_ARRAY_WRAPPER
         );
 
-        -- Validar el nuevo movimiento.
+        -- Validar el movimiento.
         IF NOT EXISTS
         (
             SELECT 1
             FROM dbo.MOVIMIENTO_TIPO
-            WHERE CODIGO = @NewMovementType
+            WHERE CODIGO = @MovementType
               AND ACTIVO = 1
         )
         BEGIN
@@ -113,7 +106,7 @@ BEGIN
                 1;
         END;
 
-        IF @NewMovementType NOT IN ('EN', 'SA', 'TR')
+        IF @MovementType NOT IN ('EN', 'SA', 'TR')
         BEGIN
             THROW 50030,
                 'El tipo de movimiento no tiene una regla de stock implementada.',
@@ -123,13 +116,13 @@ BEGIN
         IF @NewQuantity IS NULL OR @NewQuantity <= 0
             THROW 50011, 'La nueva cantidad debe ser mayor que cero.', 1;
 
-        IF @NewMovementType = 'TR'
+        IF @MovementType = 'TR'
             BEGIN
                 IF @NewDestinationWarehouse IS NULL
                    OR LTRIM(RTRIM(@NewDestinationWarehouse)) = ''
                     THROW 50013, 'La transferencia requiere un almacén destino.', 1;
 
-                IF @NewSalesWarehouseCode = @NewDestinationWarehouse
+                IF @SalesWarehouseCode = @NewDestinationWarehouse
                     THROW 50014, 'El almacén origen y destino no pueden ser iguales.', 1;
             END
         ELSE IF @NewDestinationWarehouse IS NOT NULL
@@ -187,51 +180,44 @@ BEGIN
         SET @Delta = CONVERT(BIGINT, @NewQuantity);
         SET @NegativeDelta = -@Delta;
 
-        IF @NewMovementType = 'EN'
+        IF @MovementType = 'EN'
             BEGIN
                 EXEC dbo.usp_Stock_Ajustar
-                    @NewCompanyCode,
-                    @NewSalesCompanyCode,
-                    @NewSalesWarehouseCode,
-                    @NewItemCode,
+                    @CompanyCode,
+                    @SalesCompanyCode,
+                    @SalesWarehouseCode,
+                    @ItemCode,
                     @Delta;
             END
-        ELSE IF @NewMovementType = 'SA'
+        ELSE IF @MovementType = 'SA'
             BEGIN
                 EXEC dbo.usp_Stock_Ajustar
-                    @NewCompanyCode,
-                    @NewSalesCompanyCode,
-                    @NewSalesWarehouseCode,
-                    @NewItemCode,
+                    @CompanyCode,
+                    @SalesCompanyCode,
+                    @SalesWarehouseCode,
+                    @ItemCode,
                     @NegativeDelta;
             END
-        ELSE IF @NewMovementType = 'TR'
+        ELSE IF @MovementType = 'TR'
             BEGIN
                 EXEC dbo.usp_Stock_Ajustar
-                    @NewCompanyCode,
-                    @NewSalesCompanyCode,
-                    @NewSalesWarehouseCode,
-                    @NewItemCode,
+                    @CompanyCode,
+                    @SalesCompanyCode,
+                    @SalesWarehouseCode,
+                    @ItemCode,
                     @NegativeDelta;
 
                 EXEC dbo.usp_Stock_Ajustar
-                    @NewCompanyCode,
-                    @NewSalesCompanyCode,
+                    @CompanyCode,
+                    @SalesCompanyCode,
                     @NewDestinationWarehouse,
-                    @NewItemCode,
+                    @ItemCode,
                     @Delta;
             END;
 
-        -- Actualizar el movimiento, incluyendo los campos de su PK.
+        -- Actualizar solo los campos editables del movimiento.
         UPDATE dbo.MOV_INVENTARIO
         SET
-            COD_CIA = @NewCompanyCode,
-            COMPANIA_VENTA_3 = @NewSalesCompanyCode,
-            ALMACEN_VENTA = @NewSalesWarehouseCode,
-            TIPO_MOVIMIENTO = @NewMovementType,
-            TIPO_DOCUMENTO = @NewDocumentType,
-            NRO_DOCUMENTO = @NewDocumentNumber,
-            COD_ITEM_2 = @NewItemCode,
             PROVEEDOR = @NewSupplier,
             ALMACEN_DESTINO = @NewDestinationWarehouse,
             CANTIDAD = @NewQuantity,
@@ -252,13 +238,13 @@ BEGIN
         SELECT @NewData =
         (
             SELECT
-                @NewCompanyCode AS CompanyCode,
-                @NewSalesCompanyCode AS SalesCompanyCode,
-                @NewSalesWarehouseCode AS SalesWarehouseCode,
-                @NewMovementType AS MovementType,
-                @NewDocumentType AS DocumentType,
-                @NewDocumentNumber AS DocumentNumber,
-                @NewItemCode AS ItemCode,
+                @CompanyCode AS CompanyCode,
+                @SalesCompanyCode AS SalesCompanyCode,
+                @SalesWarehouseCode AS SalesWarehouseCode,
+                @MovementType AS MovementType,
+                @DocumentType AS DocumentType,
+                @DocumentNumber AS DocumentNumber,
+                @ItemCode AS ItemCode,
                 @NewSupplier AS Supplier,
                 @NewDestinationWarehouse AS DestinationWarehouse,
                 @NewQuantity AS Quantity,

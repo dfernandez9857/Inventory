@@ -30,7 +30,7 @@
         <th>Ítem</th>
         <th class="text-end">Cantidad</th>
         <th>Almacén</th>
-        <th>Proveedor / Destino</th>
+        <th>Destino</th>
         <th class="text-end">Acciones</th>
       </tr>
     </thead>
@@ -45,8 +45,7 @@
         <td class="text-end">{{ item.quantity }}</td>
         <td>{{ item.salesWarehouseCode }}</td>
         <td>
-          <div>{{ item.supplier || '-' }}</div>
-          <small class="text-muted" *ngIf="item.destinationWarehouse">Destino: {{ item.destinationWarehouse }}</small>
+          <div>{{ item.destinationWarehouse || '-' }}</div>
         </td>
         <td class="text-end">
           <div class="btn-group btn-group-sm">

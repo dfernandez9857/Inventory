@@ -84,7 +84,7 @@ export class MovementFormComponent implements OnInit {
       });
   }
 
-  submit(): void {
+  save(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       this.showMessage('Complete los campos obligatorios antes de guardar.', 'warning');
@@ -121,18 +121,19 @@ export class MovementFormComponent implements OnInit {
       this.router.navigate(['/movements'], { queryParams: { success } });
     };
 
-    const onError = (): void => {
-      this.showMessage('No se pudo guardar el movimiento. Verifique los datos e intente nuevamente.', 'danger');
+    const onError = (err : any): void => {
+      const error = `${err?.error?.detail ?? err?.message ?? 'Error desconocido.'}`;
+      this.showMessage(`No se pudo guardar el movimiento. ${error}`, 'danger');
     };
 
     if (this.isEditMode && this.movementKey) {
       this.movementService.updateAsync(this.movementKey, payload)
         .pipe(finalize(() => (this.saving = false)))
-        .subscribe({ next: () => onSuccess(), error: () => onError() });
+        .subscribe({ next: () => onSuccess(), error: onError });
     } else {
       this.movementService.createAsync(payload)
         .pipe(finalize(() => (this.saving = false)))
-        .subscribe({ next: () => onSuccess(), error: () => onError() });
+        .subscribe({ next: () => onSuccess(), error: onError });
     }
   }
 

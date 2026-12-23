@@ -11,7 +11,7 @@
 <app-messages [type]="messageType" [message]="message" (closed)="message = null"></app-messages>
 <app-loading [show]="loading" message="Cargando movimiento..."></app-loading>
 
-<form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading" novalidate>
+<form [formGroup]="form" (ngSubmit)="save()" *ngIf="!loading" novalidate>
   <div class="card mb-3">
     <div class="card-header">Identificación del movimiento</div>
     <div class="card-body">

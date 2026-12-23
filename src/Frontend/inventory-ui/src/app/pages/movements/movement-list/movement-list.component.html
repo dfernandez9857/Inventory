@@ -24,6 +24,8 @@
       <tr>
         <th>Fecha</th>
         <th>Tipo</th>
+        <th>Compañia</th>
+        <th>Compañia Venta</th>
         <th>Documento</th>
         <th>Ítem</th>
         <th class="text-end">Cantidad</th>
@@ -36,6 +38,8 @@
       <tr *ngFor="let item of items">
         <td>{{ item.transactionDate | date:'yyyy-MM-dd' }}</td>
         <td>{{ getMovementTypeName(item.movementType) }}</td>
+        <td>{{ item.companyCode}}</td>
+        <td>{{ item.salesCompanyCode}} </td>
         <td>{{ item.documentType }} - {{ item.documentNumber }}</td>
         <td>{{ item.itemCode }}</td>
         <td class="text-end">{{ item.quantity }}</td>

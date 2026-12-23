@@ -15,6 +15,7 @@ namespace Inventory.Infrastructure
 
             services.AddScoped<IMovementRepository, MovementRepository>();
             services.AddScoped<IStockRepository, StockRepository>();
+            services.AddScoped<IMovementTypeRepository, MovementTypeRepository>();
 
             return services;
         }

@@ -15,6 +15,7 @@ namespace Inventory.Application
         {
             services.AddScoped<IMovementService, MovementService>();
             services.AddScoped<IStockService, StockService>();
+            services.AddScoped<IMovementTypeService, MovementTypeService>();
 
             return services;
         }

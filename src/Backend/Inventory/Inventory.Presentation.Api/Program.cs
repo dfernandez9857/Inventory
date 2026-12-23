@@ -34,6 +34,7 @@ if (app.Environment.IsDevelopment())
 
 app.MapMovementEndpoints();
 app.MapStockEndpoints();
+app.MapMovementTypeEndpoints();
 
 app.UseHttpsRedirection();
 app.Run();

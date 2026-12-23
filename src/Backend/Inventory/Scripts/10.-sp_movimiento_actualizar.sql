@@ -100,11 +100,28 @@ BEGIN
         );
 
         -- Validar el nuevo movimiento.
-        IF @NewQuantity IS NULL OR @NewQuantity <= 0
-            THROW 50011, 'La nueva cantidad debe ser mayor que cero.', 1;
+        IF NOT EXISTS
+        (
+            SELECT 1
+            FROM dbo.MOVIMIENTO_TIPO
+            WHERE CODIGO = @NewMovementType
+              AND ACTIVE = 1
+        )
+        BEGIN
+            THROW 50029,
+                'El tipo de movimiento no existe o está inactivo.',
+                1;
+        END;
 
         IF @NewMovementType NOT IN ('EN', 'SA', 'TR')
-            THROW 50012, 'El nuevo tipo de movimiento no es válido.', 1;
+        BEGIN
+            THROW 50030,
+                'El tipo de movimiento no tiene una regla de stock implementada.',
+                1;
+        END;
+
+        IF @NewQuantity IS NULL OR @NewQuantity <= 0
+            THROW 50011, 'La nueva cantidad debe ser mayor que cero.', 1;
 
         IF @NewMovementType = 'TR'
             BEGIN

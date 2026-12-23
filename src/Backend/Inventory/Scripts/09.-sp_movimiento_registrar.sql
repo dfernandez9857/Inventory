@@ -24,11 +24,28 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
 
-        IF @Quantity IS NULL OR @Quantity <= 0
-            THROW 50004, 'La cantidad debe ser mayor que cero.', 1;
+        IF NOT EXISTS
+        (
+            SELECT 1
+            FROM dbo.MOVIMIENTO_TIPO
+            WHERE CODIGO = @MovementType
+              AND ACTIVE = 1
+        )
+        BEGIN
+            THROW 50029,
+                'El tipo de movimiento no existe o está inactivo.',
+                1;
+        END;
 
         IF @MovementType NOT IN ('EN', 'SA', 'TR')
-            THROW 50005, 'El tipo de movimiento no es válido.', 1;
+        BEGIN
+            THROW 50030,
+                'El tipo de movimiento no tiene una regla de stock implementada.',
+                1;
+        END;
+
+        IF @Quantity IS NULL OR @Quantity <= 0
+            THROW 50004, 'La cantidad debe ser mayor que cero.', 1;
 
         IF @MovementType = 'TR'
             BEGIN

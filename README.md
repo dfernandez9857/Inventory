@@ -12,6 +12,8 @@ Aplicación full-stack para la gestión de movimientos de inventario y consulta 
 - `src/Backend/Inventory/Scripts`: scripts SQL (`01` a `13`) para tablas, datos iniciales y stored procedures.
 - `src/Frontend/inventory-ui`: aplicación Angular 17.
 
+El backend organiza sus capas siguiendo principios de Clean Architecture: las dependencias apuntan hacia el dominio.
+
 ## Requisitos
 
 - .NET 8 SDK
@@ -106,3 +108,11 @@ npm test
 - La API usa stored procedures definidos en `src/Backend/Inventory/Scripts`.
 - CORS está configurado para `http://localhost:4200`.
 - No hay proyectos de pruebas en el backend actualmente.
+
+## Uso de herramientas de IA
+
+- Construcción del frontend.
+- Elaboración y validaciones de parte de los stored procedures.
+- Validación de la estructura de salida del paginado en el backend (`StockRepository.GetAllAsync` y `MovementRepository.GetAllAsync`).
+
+La estructura del proyecto (tanto frontend como backend) fue definida manualmente.

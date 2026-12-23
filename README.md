@@ -109,6 +109,25 @@ npm test
 - CORS está configurado para `http://localhost:4200`.
 - No hay proyectos de pruebas en el backend actualmente.
 
+## Supuestos, decisiones de diseño y fuera de alcance
+
+### Supuestos
+
+- La clave del movimiento (7 campos) es inmodificable luego del registro: identifica al registro y es su PK. Por regla de negocio y porque así se solicitó, no se permite cambiarla; la edición solo modifica los campos de detalle y evita reasignar stock/auditoría por un cambio de identidad.
+- `COD_CIA` y `COMPANIA_VENTA_3` se tratan como códigos independientes y se almacenan tal cual, sin normalización ni validación. Queda sin definir si "compañía" y `COD_CIA` son el mismo concepto.
+- Las tablas `MOVIMIENTO_TIPO` (incluidos sus valores `EN`, `SA`, `TR`), `STOCK_ALMACEN` y `AUDITORIA_MOV_INVENTARIO` se definieron a criterio, sin un catálogo externo de referencia.
+
+### Decisiones de diseño
+
+- **Capas en el backend**: dominio, aplicación, infraestructura y API separadas para aislar las reglas de la BD y del framework; las dependencias apuntan hacia el dominio.
+- **Stock y auditoría en stored procedures**: ajuste, reversión y auditoría ocurren en una sola transacción en la BD, manteniendo la consistencia sin duplicar reglas en C#.
+
+### Fuera de alcance (por tiempo)
+
+- Tablas maestras de compañías, almacenes y proveedores, y validación de códigos contra esas maestras (incluye resolver la equivalencia entre "compañía" y `COD_CIA`).
+- Autenticación y autorización.
+- Pruebas automatizadas en el backend.
+
 ## Uso de herramientas de IA
 
 - Construcción del frontend.

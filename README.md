@@ -114,5 +114,6 @@ npm test
 - Construcción del frontend.
 - Elaboración y validaciones de parte de los stored procedures.
 - Validación de la estructura de salida del paginado en el backend (`StockRepository.GetAllAsync` y `MovementRepository.GetAllAsync`).
+- Creación de este `README.md`.
 
 La estructura del proyecto (tanto frontend como backend) fue definida manualmente.

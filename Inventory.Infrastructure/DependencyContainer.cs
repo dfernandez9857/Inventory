@@ -14,6 +14,7 @@ namespace Inventory.Infrastructure
             services.AddSingleton<IDbConnectionFactory, SqlConnectionFactory>();
 
             services.AddScoped<IMovementRepository, MovementRepository>();
+            services.AddScoped<IStockRepository, StockRepository>();
 
             return services;
         }

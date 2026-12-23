@@ -22,6 +22,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapMovementEndpoints();
+app.MapStockEndpoints();
 
 app.UseHttpsRedirection();
 app.Run();

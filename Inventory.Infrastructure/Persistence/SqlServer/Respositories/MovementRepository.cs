@@ -70,7 +70,7 @@ namespace Inventory.Infrastructure.Persistence.SqlServer.Respositories
             );
         }
 
-        public async Task CreateAsync(Movement movement)
+        public async Task<Movement> CreateAsync(Movement movement)
         {
             using var connection = _connectionFactory.CreateConnection();
 
@@ -86,10 +86,16 @@ namespace Inventory.Infrastructure.Persistence.SqlServer.Respositories
                 movement.Supplier,
                 movement.DestinationWarehouse,
                 movement.Quantity,
-                movement.TransactionDate
+                movement.TransactionDate,
+                movement.ReferenceDocument1,
+                movement.ReferenceDocument2,
+                movement.ReferenceDocument3,
+                movement.ReferenceDocument4,
+                movement.ReferenceDocument5
+
             };
 
-            await connection.ExecuteAsync(
+            return await connection.QuerySingleAsync<Movement>(
                 "usp_dnt_MovInventario_Registrar",
                 parameters,
                 commandType: CommandType.StoredProcedure
@@ -119,7 +125,12 @@ namespace Inventory.Infrastructure.Persistence.SqlServer.Respositories
                 NewSupplier = movement.Supplier,
                 NewDestinationWarehouse = movement.DestinationWarehouse,
                 NewQuantity = movement.Quantity,
-                NewTransactionDate = movement.TransactionDate
+                NewTransactionDate = movement.TransactionDate,
+                NewReferenceDocument1 = movement.ReferenceDocument1,
+                NewReferenceDocument2 = movement.ReferenceDocument2,
+                NewReferenceDocument3 = movement.ReferenceDocument3,
+                NewReferenceDocument4 = movement.ReferenceDocument4,
+                NewReferenceDocument5 = movement.ReferenceDocument5
             };
 
             await connection.ExecuteAsync(

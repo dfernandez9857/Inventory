@@ -3,11 +3,6 @@ using Inventory.Application.Abstractions.Persistence.Respositories;
 using Inventory.Infrastructure.Data;
 using Inventory.Infrastructure.Persistence.SqlServer.Respositories;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Inventory.Infrastructure
 {

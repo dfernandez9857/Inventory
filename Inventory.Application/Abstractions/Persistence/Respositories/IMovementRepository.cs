@@ -12,7 +12,7 @@ namespace Inventory.Application.Abstractions.Persistence.Respositories
 {
     public interface IMovementRepository
     {
-        Task CreateAsync(Movement movement);
+        Task<Movement> CreateAsync(Movement movement);
         Task UpdateAsync(MovementKey key, Movement movement);
         Task DeleteAsync(MovementKey key);
         Task<Movement?> GetByIdAsync(MovementKey key);

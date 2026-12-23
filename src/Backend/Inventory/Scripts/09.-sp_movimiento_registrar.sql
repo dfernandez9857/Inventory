@@ -29,7 +29,7 @@ BEGIN
             SELECT 1
             FROM dbo.MOVIMIENTO_TIPO
             WHERE CODIGO = @MovementType
-              AND ACTIVE = 1
+              AND ACTIVO = 1
         )
         BEGIN
             THROW 50029,
@@ -62,6 +62,7 @@ BEGIN
             END;
 
         DECLARE @Delta BIGINT = CONVERT(BIGINT, @Quantity);
+        DECLARE @NegativeDelta BIGINT = -@Delta;
 
         -- EN: incrementa el almacén origen.
         IF @MovementType = 'EN'
@@ -82,7 +83,7 @@ BEGIN
                 @SalesCompanyCode,
                 @SalesWarehouseCode,
                 @ItemCode,
-                -@Delta;
+                @NegativeDelta;
         END;
 
         -- TR: disminuye origen e incrementa destino.
@@ -93,7 +94,7 @@ BEGIN
                 @SalesCompanyCode,
                 @SalesWarehouseCode,
                 @ItemCode,
-                -@Delta;
+                @NegativeDelta;
 
             EXEC dbo.usp_Stock_Ajustar
                 @CompanyCode,

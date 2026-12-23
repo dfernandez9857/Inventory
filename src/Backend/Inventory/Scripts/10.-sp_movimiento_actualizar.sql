@@ -105,7 +105,7 @@ BEGIN
             SELECT 1
             FROM dbo.MOVIMIENTO_TIPO
             WHERE CODIGO = @NewMovementType
-              AND ACTIVE = 1
+              AND ACTIVO = 1
         )
         BEGIN
             THROW 50029,

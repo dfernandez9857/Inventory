@@ -6,6 +6,8 @@ import { AppComponent } from './app.component';
 import { MovementListComponent } from './pages/movements/movement-list/movement-list.component';
 import { MovementFormComponent } from './pages/movements/movement-form/movement-form.component';
 import { StockListComponent } from './pages/stock/stock-list/stock-list.component';
+import { HttpClientModule } from '@angular/common/http';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -16,7 +18,9 @@ import { StockListComponent } from './pages/stock/stock-list/stock-list.componen
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    HttpClientModule,
+    ReactiveFormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

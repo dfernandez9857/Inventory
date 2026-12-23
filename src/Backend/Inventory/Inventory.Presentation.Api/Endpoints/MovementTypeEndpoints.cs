@@ -18,7 +18,7 @@ namespace Inventory.Presentation.Api.Endpoints
             try
             {
                 var results =  await service.GetAllAsync();
-                return Results.Ok();
+                return Results.Ok(results);
             }
             catch (Exception ex)
             {

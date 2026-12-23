@@ -1,1 +1,13 @@
-<router-outlet />
+﻿<nav class="navbar navbar-expand navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/movements">Inventory</a>
+    <div class="navbar-nav">
+      <a class="nav-link" routerLink="/movements" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Movimientos</a>
+      <a class="nav-link" routerLink="/stock" routerLinkActive="active">Stock</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <router-outlet></router-outlet>
+</main>

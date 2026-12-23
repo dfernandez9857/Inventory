@@ -1,1 +1,51 @@
-<p>stock-list works!</p>
+﻿<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h2 class="mb-0">Stock</h2>
+    <p class="text-muted mb-0">Consulta de existencias por almacén e ítem.</p>
+  </div>
+</div>
+
+<app-messages [type]="'danger'" [message]="errorMessage" (closed)="errorMessage = null"></app-messages>
+
+<app-stock-filter
+  [filter]="filter"
+  [loading]="loading"
+  (search)="search()"
+  (clear)="clear()">
+</app-stock-filter>
+
+<app-loading [show]="loading" message="Cargando stock..."></app-loading>
+
+<div class="table-responsive" *ngIf="!loading">
+  <table class="table table-striped table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Compañía</th>
+        <th>Compañía venta</th>
+        <th>Almacén</th>
+        <th>Ítem</th>
+        <th class="text-end">Stock actual</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items">
+        <td>{{ item.companyCode }}</td>
+        <td>{{ item.salesCompanyCode }}</td>
+        <td>{{ item.warehouseCode }}</td>
+        <td>{{ item.itemCode }}</td>
+        <td class="text-end">{{ item.currentStock }}</td>
+      </tr>
+      <tr *ngIf="items.length === 0">
+        <td colspan="5" class="text-center text-muted py-4">No se encontraron registros.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<app-pagination
+  [pageNumber]="filter.pageNumber || 1"
+  [pageSize]="filter.pageSize || 10"
+  [totalRecords]="totalRecords"
+  [totalPages]="totalPages"
+  (pageChange)="onPageChange($event)">
+</app-pagination>

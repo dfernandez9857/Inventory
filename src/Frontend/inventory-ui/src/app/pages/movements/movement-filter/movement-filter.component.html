@@ -1,0 +1,31 @@
+﻿<div class="card mb-3">
+  <div class="card-body">
+    <form (ngSubmit)="onSearch()" class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">Desde</label>
+        <input type="date" class="form-control" name="startDate" [(ngModel)]="filter.startDate" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Hasta</label>
+        <input type="date" class="form-control" name="endDate" [(ngModel)]="filter.endDate" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Tipo de movimiento</label>
+        <select class="form-select" name="movementType" [(ngModel)]="filter.movementType">
+          <option value="">Todos</option>
+          <option *ngFor="let type of movementTypes" [value]="type.code">
+            {{ type.code }} - {{ type.name }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Nro. documento</label>
+        <input type="text" class="form-control" name="documentNumber" [(ngModel)]="filter.documentNumber" placeholder="Buscar por número" />
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary" [disabled]="loading">Buscar</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="onClear()" [disabled]="loading">Limpiar</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+﻿<div class="card mb-3">
+  <div class="card-body">
+    <form (ngSubmit)="onSearch()" class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">Compañía</label>
+        <input type="text" class="form-control" name="companyCode" [(ngModel)]="filter.companyCode" placeholder="Ej. 01" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Compañía de venta</label>
+        <input type="text" class="form-control" name="salesCompanyCode" [(ngModel)]="filter.salesCompanyCode" placeholder="Ej. 01" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Almacén</label>
+        <input type="text" class="form-control" name="warehouseCode" [(ngModel)]="filter.warehouseCode" placeholder="Ej. A01" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Ítem</label>
+        <input type="text" class="form-control" name="itemCode" [(ngModel)]="filter.itemCode" placeholder="Código de ítem" />
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary" [disabled]="loading">Buscar</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="onClear()" [disabled]="loading">Limpiar</button>
+      </div>
+    </form>
+  </div>
+</div>
